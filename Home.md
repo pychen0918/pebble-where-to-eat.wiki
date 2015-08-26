@@ -24,6 +24,3 @@ Welcome to the pebble-where-to-eat wiki!
 查詢的命令透過藍芽發送至手機端，並透過預先寫好的javascript處理，送出https要求至Google。Google的回應會以JSON格式回傳至手機，手機處理後再發送給Pebble。
 
 查詢命令發送後，Pebble會顯示Waiting window並等待Google回應。Pebble收到回應後會呼叫callback處理訊息，此時根據先前查詢的內容，顯示對應的List、Result或Detail window。
-
-整體的流程圖如下：
-
