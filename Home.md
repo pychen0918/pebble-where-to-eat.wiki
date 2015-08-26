@@ -13,11 +13,17 @@ Welcome to the pebble-where-to-eat wiki!
 
 餐廳資料是透過Google Place API查詢得知，該API會回傳最多20筆資料，每此查詢後我們會將它暫存起來。
 我們會在下面幾種情況向Google送出查詢：
-- 使用者進入Main window並按下"隨機挑選"以及"列出餐廳"等功能時，我們並沒有已經暫存起來的餐廳資料，或是資料已經過期
+- 使用者進入Main window並按下"隨機挑選"，並且此時我們並沒有已經暫存起來的餐廳資料，或是資料已經過期。結果會以Result window顯示。
+- 使用者進入Main window並按下"列出餐廳"，並且此時我們並沒有已經暫存起來的餐廳資料，或是資料已經過期。結果會以List window顯示。
 
 餐廳詳細資料則是透過Google Place Details API查詢，該API會回傳某一指定餐廳的地址電話等詳細資訊。我們也會將此查詢結果與餐廳暫存資料關聯起來，供後續查詢使用。
 我們會在下面幾種情況向Google送出查詢：
-- 使用者在List window中，選擇一家餐廳並按下按鈕
-- 使用者在Result window顯示一家餐廳名稱時按下按鈕
+- 使用者在List window中，選擇一家餐廳並按下按鈕。結果會以Detail window顯示。
+- 使用者在Result window顯示一家餐廳名稱時按下按鈕。結果會以Detail window顯示。
 
 查詢的命令透過藍芽發送至手機端，並透過預先寫好的javascript處理，送出https要求至Google。Google的回應會以JSON格式回傳至手機，手機處理後再發送給Pebble。
+
+查詢命令發送後，Pebble會顯示Waiting window並等待Google回應。Pebble收到回應後會呼叫callback處理訊息，此時根據先前查詢的內容，顯示對應的List、Result或Detail window。
+
+整體的流程圖如下：
+
